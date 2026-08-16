@@ -142,8 +142,7 @@ export function ScenarioTable({
   return (
     <div className="card">
       <h3 className="font-bold">
-        What {amount > 0 ? amount.toLocaleString("en-US") : "your deposit"}{" "}
-        {symbol} could look like in a year
+        {`What ${amount > 0 ? `${amount.toLocaleString("en-US")} ${symbol}` : `your ${symbol} deposit`} could look like in a year`}
       </h3>
       <p className="mt-1 text-xs muted">
         Our own estimates, net of the 10% profit fee. Downside cases are as real

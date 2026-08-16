@@ -168,9 +168,15 @@ export function deterministicAnswer(
   facts: AdvisorFacts,
 ): string {
   const symbol = request.assetSymbol ?? "USDT";
-  const severe =
-    facts.scenarios.find((scenario) => scenario.changePct < -10) ??
-    facts.scenarios.at(-1);
+  const severe = facts.scenarios.reduce<
+    AdvisorFacts["scenarios"][number] | undefined
+  >(
+    (worst, scenario) =>
+      worst === undefined || scenario.changePct < worst.changePct
+        ? scenario
+        : worst,
+    undefined,
+  );
   const expected = facts.scenarios[0];
   const allocationText = facts.allocation
     .map((item) => `${item.percent}% ${item.venue}`)
@@ -199,7 +205,7 @@ export function deterministicAnswer(
         severe
           ? `The worst case we model is ${severe.label.toLowerCase()}: ${severe.changePct}%${
               severe.amountAfter !== undefined
-                ? ` (${severe.amountAfter} ${symbol})`
+                ? `, leaving ${severe.amountAfter} ${symbol}`
                 : ""
             }.`
           : "",
